@@ -29,7 +29,7 @@ from autogpt.commands.run_python import run_python_file
 from autogpt.commands.merge_text_files import merge_text_files
 from autogpt.commands.run_shell import run_shell
 from autogpt.commands.conversational_summary import conversational_summary
-from autogpt.commands.tradescount_hunt import tradescout_hunt
+from autogpt.commands.tradescout_hunt import tradescout_hunt
 
 
 
