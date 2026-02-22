@@ -10,6 +10,9 @@ from autogpt.prompt import construct_prompt
 import orjson
 import os
 import numpy as np
+from dotenv import load_dotenv
+load_dotenv()
+
 
 def main() -> None:
     """Main function for the script"""
