@@ -1,5 +1,5 @@
 from colorama import Fore, Style
-from autogpt.app import execute_command, get_command
+from autogpt.command_router import execute_command, get_command
 from datetime import datetime
 from autogpt.chat import chat_with_ai, create_chat_message
 from autogpt.config import Config
@@ -154,7 +154,7 @@ class Agent:
                     break
 
             # ------------------ Execute command ------------------
-            if command_name is not None and command_name.lower().startswith("error"):
+            if isinstance(command_name, str) and command_name.lower().startswith("error"):
                 result = f"Command {command_name} threw the following error: {arguments}"
             elif command_name == "human_feedback":
                 result = f"Human feedback: {self.user_input}"

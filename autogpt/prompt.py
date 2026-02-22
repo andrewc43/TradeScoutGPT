@@ -45,6 +45,7 @@ def get_prompt() -> str:
         (
             "Browse Website",
             "browse_website",
+            "tradescout_hunt",
             {"url": "<url>", "question": "<what_you_want_to_find_on_website>"},
         ),
         (
@@ -99,8 +100,10 @@ def get_prompt() -> str:
     )
 
     # Add commands to the PromptGenerator object
-    for command_label, command_name, args in commands:
-        prompt_generator.add_command(command_label, command_name, args)
+    for cmd in commands:
+        if not isinstance(cmd, (list, tuple)) or len(cmd) < 3:
+            continue
+        command_label, command_name, args = cmd[0], cmd[1], cmd[2]
 
     # Add resources to the PromptGenerator object
     prompt_generator.add_resource(
